@@ -1,0 +1,13 @@
+id = "mocklet-zed"
+name = "Mocklet MCP"
+version = "0.1.0"
+schema_version = 1
+authors = ["Antigravity"]
+description = "A Zed extension for the Mocklet MCP server"
+repository = "https://github.com/mocklet/mcp-zed"
+
+[mcp]
+# I will refine this later if needed
+
+[context_servers.mocklet]
+# Will figure out what command to run
