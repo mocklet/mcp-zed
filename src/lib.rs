@@ -54,6 +54,8 @@ impl zed::Extension for MockletExtension {
         let binary_path = format!("{version_dir}/{asset_name}");
 
         if !fs::metadata(&binary_path).map_or(false, |stat| stat.is_file()) {
+            fs::create_dir_all(&version_dir)
+                .map_err(|e| format!("failed to create directory {version_dir}: {e}"))?;
 
             zed::download_file(
                 &asset.download_url,
