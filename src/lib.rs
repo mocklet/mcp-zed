@@ -1,4 +1,5 @@
-use zed_extension_api as zed;
+use std::fs;
+use zed_extension_api::{self as zed, Result};
 
 struct MockletExtension;
 
@@ -11,17 +12,69 @@ impl zed::Extension for MockletExtension {
         &mut self,
         context_server_id: &zed::ContextServerId,
         _project: &zed::Project,
-    ) -> zed::Result<zed::Command> {
-        // We only support the mocklet server defined in extension.toml
-        if context_server_id.as_ref() == "mocklet" {
-            Ok(zed::Command {
-                command: "mocklet-mcp".to_string(),
-                args: vec![],
-                env: vec![],
-            })
-        } else {
-            Err(format!("Unknown context server ID: {}", context_server_id))
+    ) -> Result<zed::Command> {
+        if context_server_id.as_ref() != "mocklet" {
+            return Err(format!("Unknown context server ID: {}", context_server_id));
         }
+
+        let release = zed::latest_github_release(
+            "mocklet/mcp",
+            zed::GithubReleaseOptions {
+                require_assets: true,
+                pre_release: false,
+            },
+        )?;
+
+        let (os, arch) = zed::current_platform();
+        let asset_name = format!(
+            "mocklet-mcp-{os}-{arch}{ext}",
+            os = match os {
+                zed::Os::Mac => "darwin",
+                zed::Os::Linux => "linux",
+                zed::Os::Windows => "windows",
+            },
+            arch = match arch {
+                zed::Architecture::Aarch64 => "arm64",
+                zed::Architecture::X8664 => "amd64",
+                _ => return Err(format!("Unsupported architecture: {arch:?}")),
+            },
+            ext = match os {
+                zed::Os::Windows => ".exe",
+                _ => "",
+            }
+        );
+
+        let asset = release
+            .assets
+            .iter()
+            .find(|a| a.name == asset_name)
+            .ok_or_else(|| format!("No asset found matching {:?}", asset_name))?;
+
+        let version_dir = format!("mocklet-mcp-{}", release.version);
+        let binary_path = format!("{version_dir}/{asset_name}");
+
+        if !fs::metadata(&binary_path).map_or(false, |stat| stat.is_file()) {
+            zed::set_language_server_installation_status(
+                &zed::LanguageServerId::new("mocklet"),
+                &zed::LanguageServerInstallationStatus::Downloading,
+            );
+
+            zed::download_file(
+                &asset.download_url,
+                &binary_path,
+                zed::DownloadedFileType::Uncompressed,
+            )
+            .map_err(|e| format!("failed to download mocklet-mcp: {e}"))?;
+
+            zed::make_file_executable(&binary_path)
+                .map_err(|e| format!("failed to make mocklet-mcp executable: {e}"))?;
+        }
+
+        Ok(zed::Command {
+            command: binary_path,
+            args: vec![],
+            env: vec![],
+        })
     }
 }
 
