@@ -2,6 +2,17 @@
 
 Bring the power of Mocklet directly into your Zed editor through the Model Context Protocol (MCP). This extension seamlessly integrates the Mocklet MCP server, allowing Zed's AI assistant to interact with your Mocklet configurations, API definitions, and mock environments in real-time.
 
+## Open Source & Repositories
+
+Mocklet components are developed in GitLab, with read-only mirrors maintained on GitHub for integrations and releases.
+
+| Component | Origin (GitLab) | Mirror (GitHub) |
+|-----------|-----------------|-----------------|
+| **MCP Server** | [keystr0ke/mocklet-mcp](https://gitlab.com/keystr0ke/mocklet-mcp/) | [mocklet/mcp](https://github.com/mocklet/mcp) |
+| **Zed Extension** | [keystr0ke/mocklet-zed](https://gitlab.com/keystr0ke/mocklet-zed/) | [mocklet/mcp-zed](https://github.com/mocklet/mcp-zed) |
+
+---
+
 ## Features
 
 - **Native Zed Integration**: Connects Zed's AI Assistant with the `mocklet-mcp` context server natively.
@@ -10,19 +21,9 @@ Bring the power of Mocklet directly into your Zed editor through the Model Conte
 
 ## Prerequisites
 
-This extension relies on the `mocklet-mcp` executable being installed and available in your system's `PATH`.
+The extension will **automatically download and install** the `mocklet-mcp` binary for your platform when you first use it. You do not need to install anything manually!
 
-If you haven't already, install the Mocklet CLI tools (which provide the `mocklet-mcp` binary). For example, if you are building from the Mocklet workspace:
-
-```bash
-cargo install --path path/to/mocklet-cli
-```
-*(Ensure that the binary is placed somewhere in your PATH, such as `~/.cargo/bin`)*
-
-Test that the executable is accessible by running:
-```bash
-mocklet-mcp --help
-```
+*(If you are developing locally, you can still place your own `mocklet-mcp` binary in your PATH, and Zed will use it if you configure your settings accordingly, but by default it is fully plug-and-play).*
 
 ## Installation
 
