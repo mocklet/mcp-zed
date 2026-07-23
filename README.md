@@ -52,13 +52,6 @@ Once installed, Zed will automatically spin up the Mocklet context server when y
 - **Extension fails to start / Server Error**: The most common issue is that `mocklet-mcp` is not in your `PATH`. If you've just installed it, try completely restarting Zed.
 - **View Logs**: Open the command palette and run `zed: open log` to view Zed's logs. Look for lines mentioning `mocklet-zed` or `mcp` for detailed error outputs.
 
-## Publishing to the Marketplace
-
-If you are a maintainer looking to publish or update this extension in the Zed marketplace:
-1. Ensure the `version` in `extension.toml` and `Cargo.toml` are bumped appropriately.
-2. Create a Pull Request to the [zed-industries/extensions](https://github.com/zed-industries/extensions) repository adding or updating the `mocklet-zed` submodule.
-3. Make sure a GitHub release or tag matches the version.
-
 ## Contributing
 
 Contributions are welcome! Please submit issues and pull requests to the main [Mocklet Repository](https://github.com/mocklet/mcp-zed).
