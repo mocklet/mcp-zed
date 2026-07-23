@@ -54,10 +54,6 @@ impl zed::Extension for MockletExtension {
         let binary_path = format!("{version_dir}/{asset_name}");
 
         if !fs::metadata(&binary_path).map_or(false, |stat| stat.is_file()) {
-            zed::set_language_server_installation_status(
-                &zed::LanguageServerId::new("mocklet"),
-                &zed::LanguageServerInstallationStatus::Downloading,
-            );
 
             zed::download_file(
                 &asset.download_url,
