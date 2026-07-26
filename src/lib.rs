@@ -70,10 +70,12 @@ impl zed::Extension for MockletExtension {
 
         let mut env = vec![];
         if let Ok(settings) = zed::settings::ContextServerSettings::for_project("mocklet", project) {
-            if let Some(command_settings) = settings.command {
-                if let Some(settings_env) = command_settings.env {
-                    for (k, v) in settings_env {
-                        env.push((k, v));
+            if let Some(user_settings) = settings.settings {
+                if let Some(obj) = user_settings.as_object() {
+                    for (k, v) in obj {
+                        if let Some(val_str) = v.as_str() {
+                            env.push((k.clone(), val_str.to_string()));
+                        }
                     }
                 }
             }
