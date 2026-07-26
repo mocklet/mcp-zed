@@ -39,6 +39,23 @@ The extension will **automatically download and install** the `mocklet-mcp` bina
 3. Open the extensions page via the command palette (`zed: extensions`).
 4. Click on **Install Dev Extension** and select the `mocklet-zed` directory.
 
+## Configuration (settings.json)
+
+To point the extension to your Mocklet API backend and provide authentication, open your Zed settings (`~/.config/zed/settings.json`) and add the `settings` block for the `mocklet` context server:
+
+```json
+{
+  "context_servers": {
+    "mocklet": {
+      "settings": {
+        "MOCKLET_API_URL": "https://api.mocklet.io",
+        "MOCKLET_SERVICE_TOKEN": "your_service_token_here"
+      }
+    }
+  }
+}
+```
+
 ## Usage
 
 Once installed, Zed will automatically spin up the Mocklet context server when you use the AI features.
