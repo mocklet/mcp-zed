@@ -11,7 +11,7 @@ impl zed::Extension for MockletExtension {
     fn context_server_command(
         &mut self,
         context_server_id: &zed::ContextServerId,
-        _project: &zed::Project,
+        project: &zed::Project,
     ) -> Result<zed::Command> {
         if context_server_id.as_ref() != "mocklet" {
             return Err(format!("Unknown context server ID: {}", context_server_id));
@@ -68,10 +68,21 @@ impl zed::Extension for MockletExtension {
                 .map_err(|e| format!("failed to make mocklet-mcp executable: {e}"))?;
         }
 
+        let mut env = vec![];
+        if let Ok(settings) = zed::settings::ContextServerSettings::for_project("mocklet", project) {
+            if let Some(command_settings) = settings.command {
+                if let Some(settings_env) = command_settings.env {
+                    for (k, v) in settings_env {
+                        env.push((k, v));
+                    }
+                }
+            }
+        }
+
         Ok(zed::Command {
             command: binary_path,
             args: vec![],
-            env: vec![],
+            env,
         })
     }
 }
