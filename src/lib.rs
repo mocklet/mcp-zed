@@ -8,6 +8,38 @@ impl zed::Extension for MockletExtension {
         Self
     }
 
+    fn context_server_configuration(
+        &mut self,
+        context_server_id: &zed::ContextServerId,
+        _project: &zed::Project,
+    ) -> Result<Option<zed::ContextServerConfiguration>> {
+        if context_server_id.as_ref() == "mocklet" {
+            Ok(Some(zed::ContextServerConfiguration {
+                installation_instructions: "Mocklet MCP Server requires an API URL and a Service Token.\n\nYou can set these via Zed's settings (`context_servers.mocklet.settings`).".to_string(),
+                settings_schema: r#"{
+                    "type": "object",
+                    "properties": {
+                        "MOCKLET_API_URL": {
+                            "type": "string",
+                            "description": "Mocklet API URL"
+                        },
+                        "MOCKLET_SERVICE_TOKEN": {
+                            "type": "string",
+                            "description": "Mocklet Service Token"
+                        }
+                    },
+                    "required": ["MOCKLET_API_URL", "MOCKLET_SERVICE_TOKEN"]
+                }"#.to_string(),
+                default_settings: r#"{
+                    "MOCKLET_API_URL": "http://localhost:3000",
+                    "MOCKLET_SERVICE_TOKEN": ""
+                }"#.to_string(),
+            }))
+        } else {
+            Ok(None)
+        }
+    }
+
     fn context_server_command(
         &mut self,
         context_server_id: &zed::ContextServerId,
