@@ -1,78 +1,71 @@
-# Mocklet MCP Extension for Zed
+# Mocklet for Zed
 
-Bring the power of Mocklet directly into your Zed editor through the Model Context Protocol (MCP). This extension seamlessly integrates the Mocklet MCP server, allowing Zed's AI assistant to interact with your Mocklet configurations, API definitions, and mock environments in real-time.
+Connects Zed's Agent Panel to [Mocklet](https://mocklet.io) through the
+[Mocklet MCP server](https://github.com/mocklet/mcp). Ask the agent to turn a
+HAR recording into a template, spawn a mock from it, list your mocks or look at
+their traffic, without leaving the editor.
 
-## Open Source & Repositories
+Tools available to the agent:
 
-Mocklet components are developed in GitLab, with read-only mirrors maintained on GitHub for integrations and releases.
+| Tool | What it does |
+|---|---|
+| `mocklet_validate_har` | check a HAR file before uploading it |
+| `mocklet_create_template` | create a template from a HAR file |
+| `mocklet_upload_template_revision` | add a new revision to a template |
+| `mocklet_list_templates` | list templates in the workspace |
+| `mocklet_spawn_mock` | start a mock from a template |
+| `mocklet_create_mock` / `mocklet_delete_mock` | manage mocks |
+| `mocklet_list_mocks` | list mocks and their URLs |
+| `mocklet_get_mock_stats` | request counts, matched endpoints and unmatched calls |
 
-| Component | Origin (GitLab) | Mirror (GitHub) |
-|-----------|-----------------|-----------------|
-| **MCP Server** | [keystr0ke/mocklet-mcp](https://gitlab.com/keystr0ke/mocklet-mcp/) | [mocklet/mcp](https://github.com/mocklet/mcp) |
-| **Zed Extension** | [keystr0ke/mocklet-zed](https://gitlab.com/keystr0ke/mocklet-zed/) | [mocklet/mcp-zed](https://github.com/mocklet/mcp-zed) |
+## Install
 
----
+Open the command palette, run **zed: extensions**, search for **Mocklet** and
+click **Install**. On first use the extension downloads the `mocklet-mcp`
+release for your platform from GitHub (macOS and Linux on x64 and arm64,
+Windows on x64) and keeps it up to date; without network access it uses the
+last installed version.
 
-## Features
+## Configure
 
-- **Native Zed Integration**: Connects Zed's AI Assistant with the `mocklet-mcp` context server natively.
-- **Context-Aware AI**: Allows Zed to understand and interact with your Mocklet projects effortlessly, generating mocks and resolving API context.
-- **Plug-and-Play**: Install the extension, ensure the Mocklet CLI is in your path, and you're ready to go.
+The server needs a Mocklet service token:
 
-## Prerequisites
+```shell
+mocklet auth login
+mocklet auth service-token issue
+```
 
-The extension will **automatically download and install** the `mocklet-mcp` binary for your platform when you first use it. You do not need to install anything manually!
-
-*(If you are developing locally, you can still place your own `mocklet-mcp` binary in your PATH, and Zed will use it if you configure your settings accordingly, but by default it is fully plug-and-play).*
-
-## Installation
-
-### From the Zed Marketplace (Recommended)
-1. Open Zed.
-2. Open the command palette (`cmd-shift-p` on Mac / `ctrl-shift-p` on Linux/Windows).
-3. Search for and select **`zed: extensions`**.
-4. Search for **`Mocklet MCP`** and click **Install**.
-
-### Local Development / Manual Installation
-1. Clone the Mocklet repository or download the `mocklet-zed` directory.
-2. Open Zed.
-3. Open the extensions page via the command palette (`zed: extensions`).
-4. Click on **Install Dev Extension** and select the `mocklet-zed` directory.
-
-## Configuration (settings.json)
-
-To point the extension to your Mocklet API backend and provide authentication, open your Zed settings (`~/.config/zed/settings.json`) and add the `settings` block for the `mocklet` context server:
+Paste it in the configuration dialog Zed opens after installing, or add it to
+your settings (`zed: open settings`):
 
 ```json
 {
   "context_servers": {
     "mocklet": {
       "settings": {
-        "MOCKLET_API_URL": "https://api.mocklet.io",
-        "MOCKLET_SERVICE_TOKEN": "your_service_token_here"
+        "MOCKLET_SERVICE_TOKEN": "your-service-token"
       }
     }
   }
 }
 ```
 
-## Usage
-
-Once installed, Zed will automatically spin up the Mocklet context server when you use the AI features.
-
-1. Open Zed's Assistant panel (`cmd-?` / `ctrl-?`).
-2. The AI assistant can now utilize Mocklet's context, tools, and resources automatically.
-3. You can reference specific Mocklet resources via the slash command (`/`) or by directly querying the assistant to interact with your mock configurations.
+`MOCKLET_API_URL` defaults to `https://mocklet.io`; set it only for a
+self-hosted Mocklet. No other settings are passed to the server.
 
 ## Troubleshooting
 
-- **Extension fails to start / Server Error**: The most common issue is that `mocklet-mcp` is not in your `PATH`. If you've just installed it, try completely restarting Zed.
-- **View Logs**: Open the command palette and run `zed: open log` to view Zed's logs. Look for lines mentioning `mocklet-zed` or `mcp` for detailed error outputs.
+Run **zed: open log** and look for lines mentioning `mocklet`. A missing or
+expired token shows up there as an authentication error from the server.
 
-## Contributing
+## Development
 
-Contributions are welcome! Please submit issues and pull requests to the main [Mocklet Repository](https://github.com/mocklet/mcp-zed).
+```shell
+cargo test
+cargo clippy --target wasm32-wasip2 -- -D warnings
+```
 
-## License
+Then **zed: install dev extension** and select this directory.
 
-This project is licensed under the MIT License.
+Developed on [GitLab](https://gitlab.com/keystr0ke/mocklet-zed) and mirrored
+to [GitHub](https://github.com/mocklet/mcp-zed). MIT licensed.
