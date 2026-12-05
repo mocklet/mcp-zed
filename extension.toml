@@ -1,8 +1,9 @@
-id = "mocklet-zed"
-name = "Mocklet MCP"
-version = "0.1.0"
+id = "mocklet"
+name = "Mocklet"
+version = "0.2.0"
 schema_version = 1
-authors = ["Mocklet"]
-description = "A Zed extension for the Mocklet MCP server"
+authors = ["Mocklet <noreply@mocklet.io>"]
+description = "Mocklet MCP server for the Agent Panel: create mocks and templates from HAR recordings and inspect their traffic"
 repository = "https://github.com/mocklet/mcp-zed"
 
+[context_servers.mocklet]

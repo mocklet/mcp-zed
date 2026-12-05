@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "MOCKLET_SERVICE_TOKEN": {
+      "type": "string",
+      "description": "Mocklet service token (mocklet auth service-token issue)"
+    },
+    "MOCKLET_API_URL": {
+      "type": "string",
+      "description": "Mocklet API base URL",
+      "default": "https://mocklet.io"
+    }
+  },
+  "required": ["MOCKLET_SERVICE_TOKEN"]
+}
