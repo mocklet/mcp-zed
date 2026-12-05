@@ -1,0 +1,6 @@
+{
+  // Issue one with: mocklet auth service-token issue
+  "MOCKLET_SERVICE_TOKEN": "",
+  // Change only for a self-hosted Mocklet.
+  "MOCKLET_API_URL": "https://mocklet.io"
+}
